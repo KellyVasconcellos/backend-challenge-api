@@ -116,12 +116,12 @@ Antes de executar, você precisa clonar o repositório para a sua máquina e ace
 
 **1. Clonar o repositório:**
 ```bash
-    git clone https://github.com/KellyVasconcellos/backend-challenge-api.git
+git clone https://github.com/KellyVasconcellos/backend-challenge-api.git
 ```
 
 **2. Acessar a pasta do projeto:**
 ```bash
-    cd backend-challenge-api
+cd backend-challenge-api
 ```
 
 
@@ -134,15 +134,15 @@ Você pode executar esta aplicação de duas formas: utilizando Docker (recomend
 
 **1. Construir a imagem da aplicação:**
 ```bash
-    docker build -t password-api .
+docker build -t password-api .
 ```
 
 **2. Executar o container:**
 ```bash
-    docker run -p 8000:8000 password-api
+docker run -p 8000:8000 password-api
 ```
 
-**3. Acessando o Swagger UI (Documentação Interativa):
+**3. Acessando o Swagger UI (Documentação Interativa):**
 Com o container rodando, acesse no seu navegador:
 👉 http://localhost:8000/docs
 
@@ -157,17 +157,17 @@ Com o container rodando, acesse no seu navegador:
 
 **5.1 - Testes Unitários:**
 ```bash
-    docker run --rm password-api pytest tests/test_unit.py -v
+docker run --rm password-api pytest tests/test_unit.py -v
 ```
 
 **5.2 - Testes de Integração:**
 ```bash
-    docker run --rm password-api pytest tests/test_integration.py -v
+docker run --rm password-api pytest tests/test_integration.py -v
 ```
 
 **5.3 - Todos os testes:**
 ```bash
-    docker run --rm password-api pytest -v
+docker run --rm password-api pytest -v
 ```
 
 ### 💻 Opção 2: Rodando em Ambiente Local 
@@ -175,29 +175,29 @@ Com o container rodando, acesse no seu navegador:
 
 **1. Criar o ambiente virtual:**
 ```bash
-    python -m venv .venv
+python -m venv .venv
 ```
 
 **2. Ativar o ambiente virtual:**
 
 No Windows (PowerShell/CMD):
 ```bash
-    .venv\Scripts\activate
+.venv\Scripts\activate
 ```
 
 No Linux/Mac (Git Bash):
 ```bash
-    source .venv/bin/activate
+source .venv/Scripts/activate
 ```
 
 **3. Instalar as dependências do projeto:**
 ```bash
-    pip install -r requirements.txt
+pip install -r requirements.txt
 ```
 
 **4. Iniciar o servidor local:**
 ```bash
-    uvicorn src.main:app --reload
+uvicorn src.main:app --reload
 ```
 
 **5. Acessando o Swagger UI (Documentação Interativa):**
@@ -209,17 +209,17 @@ Com o ambiente virtual ativado e as dependências instaladas, utilize o pytest n
 
 **6.1 - Testes Unitários:**
 ```bash
-    pytest tests/test_unit.py -v
+pytest tests/test_unit.py -v
 ```
 
 **6.2 - Testes de Integração:**
 ```bash
-    pytest tests/test_integration.py -v
+pytest tests/test_integration.py -v
 ```
 
 **6.3 - Todos os testes:**
 ```bash
-    pytest -v
+pytest -v
 ```
 
 ---
