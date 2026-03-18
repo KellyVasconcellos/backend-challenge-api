@@ -139,7 +139,7 @@ cd backend-challenge-api
 
 ## 📁 Como executar o Projeto
 
-Você pode executar esta aplicação de duas formas: utilizando Docker (recomendado) ou configurando o ambiente localmente.
+Você pode executar esta aplicação de duas formas: utilizando Docker ou configurando o ambiente localmente.
 
 ### 🐳 Opção 1: Rodando com Docker 
 > **⚠️ Pré-requisito:** Certifique-se de que o aplicativo **Docker Desktop** esteja aberto e rodando na sua máquina antes de executar os comandos abaixo.
