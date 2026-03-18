@@ -142,15 +142,15 @@ docker build -t password-api .
 docker run -p 8000:8000 password-api
 ```
 
-**3. Acessando o Swagger UI (Documentação Interativa):**
-Com o container rodando, acesse no seu navegador:
+**3. Acessando o Swagger UI (Documentação Interativa):**<br>
+Com o container rodando, acesse no seu navegador:<br>
 👉 http://localhost:8000/docs
 
 **4.Testando a API (via cURL):**
 ```bash
-    curl -X POST http://localhost:8000/validate \
-         -H "Content-Type: application/json" \
-         -d '{"password": "AbTp9!fok"}'
+curl -X POST http://localhost:8000/validate \
+     -H "Content-Type: application/json" \
+     -d '{"password": "AbTp9!fok"}'
 ```
 
 **5. Executando os testes automatizados dentro do Docker:**
@@ -200,24 +200,31 @@ pip install -r requirements.txt
 uvicorn src.main:app --reload
 ```
 
-**5. Acessando o Swagger UI (Documentação Interativa):**
-Com o servidor rodando, acesse no seu navegador:
+**5.Testando a API (via cURL):**
+```bash
+curl -X POST http://localhost:8000/validate \
+     -H "Content-Type: application/json" \
+     -d '{"password": "AbTp9!fok"}'
+```
+
+**6. Acessando o Swagger UI (Documentação Interativa):**<br>
+Com o servidor rodando, acesse no seu navegador:<br>
 👉 http://localhost:8000/docs
 
-**6. Executando os testes automatizados localmente:**
+**7. Executando os testes automatizados localmente:**<br>
 Com o ambiente virtual ativado e as dependências instaladas, utilize o pytest no terminal:
 
-**6.1 - Testes Unitários:**
+**7.1 - Testes Unitários:**
 ```bash
 pytest tests/test_unit.py -v
 ```
 
-**6.2 - Testes de Integração:**
+**7.2 - Testes de Integração:**
 ```bash
 pytest tests/test_integration.py -v
 ```
 
-**6.3 - Todos os testes:**
+**7.3 - Todos os testes:**
 ```bash
 pytest -v
 ```
@@ -226,7 +233,8 @@ pytest -v
 
 ## 📬 Contato
 
-Desenvolvido por **Kelly Vasconcellos**.
+Desenvolvido por **Kelly Vasconcellos**.<br>
+
 Fique à vontade para entrar em contato comigo:
 
 * **LinkedIn:** [https://www.linkedin.com/in/kellyvasconcellos/]
