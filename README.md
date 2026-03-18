@@ -3,7 +3,7 @@
 ## Indice
 
 - [Sobre](#-sobre)
-- [Tecnologias utilizadas](#-tecnologias-utilizadas)
+- [Tecnologias utilizadas](#tecnologias-utilizadas)
 - [Design e Racional de Decisões](#-design-e-racional-de-decisões)
 - [Premissas Assumidas](#-premissas-assumidas)
 - [Como baixar o projeto](#-como-baixar-o-projeto)
@@ -18,14 +18,15 @@ O **Backend Challenge - FastAPI** é uma API RESTful desenvolvida para validar a
 O projeto foi construído com foco em **Clean Code**, princípios **SOLID**, alta coesão e baixo acoplamento, garantindo uma arquitetura extensível e uma suíte de testes robusta.
 
 ---
-
+<a id="tecnologias-utilizadas"></a>
 ## 🛠️ Tecnologias utilizadas
 
 * **Python 3.11+**
 * **FastAPI:** Framework web assíncrono e de alta performance para construção de APIs.
-* **Pydantic V2:** Ferramenta para tipagem estática e validação de dados nativa.
-* **Pytest & TestClient:** Frameworks para a suíte de testes automatizados (Unidade e Integração).
-* **Docker:** Containerização para isolamento de ambiente e facilidade de deploy.
+* **Uvicorn:** Servidor ASGI utilizado para rodar a aplicação.
+* **Pydantic V2:** Ferramenta para tipagem estática e validação de dados.
+* **Pytest & HTTPX:** Frameworks utilizados para a construção e execução da suíte de testes automatizados (Unidade e Integração) através do `TestClient`.
+* **Docker:** Containerização para isolamento de ambiente e facilidade de execução local.
 
 ---
 
@@ -48,7 +49,7 @@ Para garantir a integridade dos dados antes mesmo de atingirem a lógica da apli
 ### 2. Abstração, Desacoplamento e SOLID (SRP)
 O princípio da Responsabilidade Única (SRP) foi aplicado separando a camada de roteamento (password_routes.py) da camada de regras de negócio (password_schema.py).
 ```python
-    @router.post("/validate", response_model=bool)
+    @router.post("/validate", response_model=bool, ...) # Metadados do Swagger omitidos
     def check_password(request: PasswordRequest):
         try:
             PasswordSchema(password=request.password)
@@ -65,9 +66,19 @@ O princípio da Responsabilidade Única (SRP) foi aplicado separando a camada de
 ### 3. Coesão, Extensibilidade e Clean Code
 Em vez de criar múltiplos loops para checar a complexidade da senha, consolidei a lógica utilizando Expressões Regulares (Regex) e estruturas de dados otimizadas.
 ```python
-    # Validação de caracteres repetidos utilizando set()
+    # ... (outras validações omitidas) ...
+
+    # Validação de complexidade com Regex (Coesão e Extensibilidade)
+    pattern = r"^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*()\-+])[a-zA-Z0-9!@#$%^&*()\-+]+$"
+    if not re.match(pattern, password_value):
+        raise ValueError("A senha deve conter ao menos um dígito, uma letra minúscula, "
+                             "uma letra maiúscula e um caractere especial: !@#$%^&*()-+")
+
+    # Validação de caracteres repetidos utilizando set() (Clean Code)
     if len(password_value) != len(set(password_value)):
         raise ValueError("Não deve possuir caracteres repetidos")
+
+    return password_value
 ```
 - Racional: O uso do set tira proveito de um recurso nativo do Python que não permite itens duplicados. Transformar a senha em um set e comparar o tamanho com a string original evita que a aplicação precise varrer a senha várias vezes em loops aninhados, tornando a validação muito mais performática e o código mais enxuto.
 
@@ -86,12 +97,13 @@ O projeto conta com uma pirâmide de testes utilizando pytest:
 ## 📌 Premissas Assumidas
 Durante o desenvolvimento, algumas premissas foram adotadas para manter o escopo alinhado aos requisitos:
 
-- Retorno Booleano Simples: Embora o código gere logs e exceções detalhadas do motivo da falha (ex: "A senha deve ter 9 caracteres"), a API assume a premissa de retornar apenas true ou false para o usuário final, conforme exigido no desafio. Os detalhes dos erros foram mantidos nos logs (logger.warning) para observabilidade interna.
+- Retorno Booleano Simples: Embora o código gere logs e exceções detalhadas do motivo da falha (ex: "A senha deve ter 9 ou mais caracteres"), a API assume a premissa de retornar apenas true ou false para o usuário final, conforme exigido no desafio. Os detalhes dos erros foram mantidos nos logs (logger.warning) para observabilidade interna.
 
 - Caracteres Especiais Estritos: Assumiu-se que apenas a lista de caracteres fornecida no desafio (!@#$%^&*()-+) é considerada válida para a regra de "caracteres especiais", rejeitando outros símbolos não listados.
 
 ---
 ## 📂 Estrutura do Projeto
+O projeto foi organizado em uma arquitetura modular, utilizando o padrão `src` layout para separar claramente o código da aplicação, as suítes de testes e os arquivos de configuração.
 ```text
 .
 ├── src/
@@ -143,10 +155,12 @@ docker run -p 8000:8000 password-api
 ```
 
 **3. Acessando o Swagger UI (Documentação Interativa):**<br>
+A aplicação conta com uma documentação interativa gerada automaticamente, facilitando o teste dos endpoints e servindo como um contrato claro e atualizado da API. <br>
+
 Com o container rodando, acesse no seu navegador:<br>
 👉 http://localhost:8000/docs
 
-**4.Testando a API (via cURL):**
+**4. Testando a API (via cURL):**
 ```bash
 curl -X POST http://localhost:8000/validate \
      -H "Content-Type: application/json" \
@@ -187,7 +201,7 @@ No Windows (PowerShell/CMD):
 
 No Linux/Mac (Git Bash):
 ```bash
-source .venv/Scripts/activate
+source .venv/bin/activate
 ```
 
 **3. Instalar as dependências do projeto:**
@@ -200,7 +214,7 @@ pip install -r requirements.txt
 uvicorn src.main:app --reload
 ```
 
-**5.Testando a API (via cURL):**
+**5. Testando a API (via cURL):**
 ```bash
 curl -X POST http://localhost:8000/validate \
      -H "Content-Type: application/json" \
@@ -237,5 +251,5 @@ Desenvolvido por **Kelly Vasconcellos**.<br>
 
 Fique à vontade para entrar em contato comigo:
 
-* **LinkedIn:** [https://www.linkedin.com/in/kellyvasconcellos/]
+* **LinkedIn:** [Kelly Vasconcellos](https://www.linkedin.com/in/kellyvasconcellos/)
 * **E-mail:** [kelly.h.vasconcellos@gmail.com]
